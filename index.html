@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scoop Haven | Premium Ice Cream</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff9f5;
+      color: #3d2c2e;
+      line-height: 1.6;
+    }
+
+    /* ===== NAVBAR ===== */
+    header {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .logo span {
+      color: #fff5e6;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: #fff5e6;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: #fff5e6;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)),
+                  url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #ff6b6b;
+      color: white;
+      padding: 14px 35px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: 0.3s;
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+    }
+
+    .btn:hover {
+      background: #ff5252;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: #3d2c2e;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #7a6a6c;
+      font-size: 1.1rem;
+    }
+
+    /* ===== FLAVORS ===== */
+    .flavors {
+      background: #fff;
+    }
+
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .flavor-card {
+      background: #fff9f5;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .flavor-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    .flavor-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .flavor-card:nth-child(1) .flavor-img {
+      background-image: url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80');
+    }
+    .flavor-card:nth-child(2) .flavor-img {
+      background-image: url('https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=600&q=80');
+    }
+    .flavor-card:nth-child(3) .flavor-img {
+      background-image: url('https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=600&q=80');
+    }
+    .flavor-card:nth-child(4) .flavor-img {
+      background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=600&q=80');
+    }
+    .flavor-card:nth-child(5) .flavor-img {
+      background-image: url('https://images.unsplash.com/photo-1488900123123-fbf211ef5d0d?auto=format&fit=crop&w=600&q=80');
+    }
+    .flavor-card:nth-child(6) .flavor-img {
+      background-image: url('https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=600&q=80');
+    }
+
+    .flavor-info {
+      padding: 25px 20px;
+    }
+
+    .flavor-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: #3d2c2e;
+    }
+
+    .flavor-info p {
+      color: #7a6a6c;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-weight: 600;
+      color: #ff6b6b;
+      font-size: 1.2rem;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe8e0, #fff0eb);
+    }
+
+    .about-img {
+      height: 450px;
+      border-radius: 25px;
+      background: url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80') center/cover;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: #5a4a4c;
+      margin-bottom: 15px;
+      font-size: 1.05rem;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      background: #fff;
+      text-align: center;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .info-box {
+      background: #fff9f5;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      min-width: 220px;
+    }
+
+    .info-box h3 {
+      color: #ff6b6b;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .info-box p {
+      color: #5a4a4c;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #3d2c2e;
+      color: #f5e6e0;
+      text-align: center;
+      padding: 30px;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: #ff9a9e;
+      text-decoration: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .about-img {
+        height: 300px;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+
+      .section-title h2 {
+        font-size: 2.2rem;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo">Scoop <span>Haven</span></div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#flavors">Flavors</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Life is Better with Ice Cream</h1>
+      <p>Handcrafted scoops made with love, pure ingredients, and a whole lot of joy. Come taste the difference!</p>
+      <a href="#flavors" class="btn">Explore Flavors</a>
+    </div>
+  </section>
+
+  <!-- Flavors Section -->
+  <section class="flavors" id="flavors">
+    <div class="section-title">
+      <h2>Our Signature Flavors</h2>
+      <p>Freshly churned every day with the finest ingredients</p>
+    </div>
+
+    <div class="flavor-grid">
+      <div class="flavor-card">
+        <div class="flavor-img"></div>
+        <div class="flavor-info">
+          <h3>Classic Vanilla Bean</h3>
+          <p>Rich Madagascar vanilla with real bean flecks</p>
+          <div class="price">$4.50</div>
+        </div>
+      </div>
+
+      <div class="flavor-card">
+        <div class="flavor-img"></div>
+        <div class="flavor-info">
+          <h3>Belgian Chocolate</h3>
+          <p>Deep, dark & intensely chocolatey</p>
+          <div class="price">$5.00</div>
+        </div>
+      </div>
+
+      <div class="flavor-card">
+        <div class="flavor-img"></div>
+        <div class="flavor-info">
+          <h3>Strawberry Bliss</h3>
+          <p>Fresh strawberries in every creamy scoop</p>
+          <div class="price">$4.75</div>
+        </div>
+      </div>
+
+      <div class="flavor-card">
+        <div class="flavor-img"></div>
+        <div class="flavor-info">
+          <h3>Mint Chocolate Chip</h3>
+          <p>Cool mint with crunchy dark chocolate chips</p>
+          <div class="price">$5.00</div>
+        </div>
+      </div>
+
+      <div class="flavor-card">
+        <div class="flavor-img"></div>
+        <div class="flavor-info">
+          <h3>Salted Caramel</h3>
+          <p>Buttery caramel with a perfect salty kick</p>
+          <div class="price">$5.25</div>
+        </div>
+      </div>
+
+      <div class="flavor-card">
+        <div class="flavor-img"></div>
+        <div class="flavor-info">
+          <h3>Cookies & Cream</h3>
+          <p>Crushed chocolate cookies in vanilla cream</p>
+          <div class="price">$5.00</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="about-img"></div>
+    <div class="about-text">
+      <h2>Made with Love Since 2015</h2>
+      <p>At Scoop Haven, we believe ice cream is more than just dessert — it’s happiness in a cone.</p>
+      <p>We use only the purest cream, real fruit, and premium chocolate. No artificial flavors, no shortcuts. Just pure, creamy perfection in every scoop.</p>
+      <p>Come visit us and experience ice cream the way it was meant to be!</p>
+      <br>
+      <a href="#contact" class="btn">Find Us</a>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="section-title">
+      <h2>Visit Scoop Haven</h2>
+      <p>We can’t wait to serve you a smile!</p>
+    </div>
+
+    <div class="contact-info">
+      <div class="info-box">
+        <h3>📍 Location</h3>
+        <p>123 Sweet Street<br>Dream City, DC 10001</p>
+      </div>
+      <div class="info-box">
+        <h3>🕒 Hours</h3>
+        <p>Mon – Sun<br>11:00 AM – 10:00 PM</p>
+      </div>
+      <div class="info-box">
+        <h3>📞 Contact</h3>
+        <p>+1 (555) 123-4567<br>hello@scoophaven.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Scoop Haven. All rights reserved. Made with 🍦 and love.</p>
+  </footer>
+
+</body>
+</html>
